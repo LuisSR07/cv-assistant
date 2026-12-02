@@ -43,7 +43,7 @@ class ClaudeModel:
                 fallbacks="default",
             )
         except anthropic.APIError as error:
-            # The SDK has already retried temporary failures (rate limits, 5xx) twice.
+            # The SDK has already retried temporary failures (rate limits, 5xx); see main.py.
             logger.warning("Claude API call failed: %s", type(error).__name__)
             raise AssistantUnavailableError("The AI service is not available right now.") from error
 
