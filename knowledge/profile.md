@@ -15,7 +15,7 @@
 
 Luis has almost 20 years of work experience across Mexico, the United States and Austria.
 Five of those years were in IT: administration, support and systems engineering, including
-two years fully remote for Colgate-Palmolive in the US. The rest of his career was in sales,
+two years working fully remote from Mexico for Colgate-Palmolive's US operations. The rest of his career was in sales,
 finance, marketing and running his own businesses.
 
 He holds a B.Sc. in Software and Systems Engineering and is currently completing a Master in
@@ -39,6 +39,17 @@ customers.
 - LinkedIn: https://www.linkedin.com/in/luis-sautto-rivera
 - Portfolio: https://luissr07.github.io
 
+## Personal background
+
+- Moved to Vienna with his wife, who is Austrian, to be close to her family. They both love
+  to travel.
+- Got into IT through a business, not a classroom: at 17 he opened an internet café in
+  Mexico City, assembled every computer himself, installed the operating systems and kept the
+  network running.
+- As a DJ he played techno and electronic music.
+
 ## Interests
 
-Drones and technology, music and DJing, photography, gastronomy and Mexican cuisine.
+- A big motorcycle fan. Rides motorcycles and enjoys extreme sports: downhill, MMA training
+  and the gym.
+- Drones and technology, music and DJing, photography, gastronomy and Mexican cuisine.
