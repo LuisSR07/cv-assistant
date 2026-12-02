@@ -4,6 +4,8 @@
 
 An AI assistant that answers recruiters' questions about my professional background. It runs as a chat on my [portfolio](https://luissr07.github.io) and is powered by the Anthropic Claude API.
 
+**Live demo:** [luissr07.github.io](https://luissr07.github.io) (chat button, bottom right). Try asking in English, German or Spanish.
+
 It only uses facts from a knowledge base that I wrote and reviewed. When the answer is not there, it says so and points to my email instead of guessing. It replies in the visitor's language and declines questions that are not about my work, including attempts to override its instructions.
 
 ## How it works
@@ -37,6 +39,8 @@ src/cv_assistant/
 - Each visitor can ask a limited number of questions per hour.
 - Request size, conversation length and reply length are capped.
 - Conversation history sent by the browser is validated, so it cannot inject system instructions.
+- Calls to Claude time out after 60 seconds, and the visitor gets a friendly fallback with my email.
+- The app refuses to start without an API key, and the key is never printed in logs.
 - A monthly spend limit is set in the Anthropic Console as the final safeguard.
 
 ## Getting started
@@ -48,7 +52,7 @@ python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env          # then add your API key to .env
-uvicorn --app-dir src --factory cv_assistant.main:build_app --reload
+uvicorn app:app --reload
 ```
 
 The API is then available at `http://localhost:8000`:
@@ -58,6 +62,10 @@ curl -X POST http://localhost:8000/chat \
   -H "Content-Type: application/json" \
   -d '{"question": "What experience does Luis have with Microsoft 365?"}'
 ```
+
+## Deployment
+
+The backend runs on Vercel. `app.py` is the entry point Vercel looks for: it only builds the app from `src/`. The only required environment variable is `ANTHROPIC_API_KEY`; the others in `.env.example` have safe defaults.
 
 ## Tests
 
